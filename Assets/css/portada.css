@@ -83,8 +83,25 @@
 }
 
 @media (max-width: 600px) {
-  .portada { padding: .75rem .75rem 1rem; }
-  .portada__composicion { min-height: clamp(24rem, 105vw, 34rem); }
+  .site-wrapper--portada {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .portada {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: .75rem .75rem 1rem;
+  }
+
+  .portada__composicion {
+    flex: 1;
+    width: 100%;
+    min-height: clamp(24rem, 105vw, 34rem);
+  }
   .portada__imagen { width: 34%; }
   .portada__imagen:nth-child(2) { left: 36%; }
   .portada__imagen:nth-child(3) { top: 39%; }
