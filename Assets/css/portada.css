@@ -23,7 +23,18 @@
   line-height: .86;
   letter-spacing: -.085em;
   text-align: center;
-  pointer-events: none;
+}
+
+.portada__nombre {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  touch-action: manipulation;
 }
 
 .portada__imagenes {
@@ -35,8 +46,7 @@
   position: absolute;
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .portada h1 span { pointer-events: auto; }
+@media (prefers-reduced-motion: no-preference) {
   .portada h1.portada__nombre--liquido { filter: url("#portada-distorsion"); }
 }
 

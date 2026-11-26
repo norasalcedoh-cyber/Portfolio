@@ -52,13 +52,14 @@ if (reducedMotion.matches) stopRotation();
 else startRotation();
 
 const nameHeading = document.querySelector('.portada h1');
+const nameButton = nameHeading.querySelector('.portada__nombre');
 const liquidFilter = document.querySelector('#portada-distorsion');
 const displacement = liquidFilter.querySelector('feDisplacementMap');
 const blur = liquidFilter.querySelector('feGaussianBlur');
 let liquidFrame;
 
-nameHeading.addEventListener('pointerenter', event => {
-  if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+function animateName() {
+  if (reducedMotion.matches) return;
 
   cancelAnimationFrame(liquidFrame);
   const fontSize = parseFloat(getComputedStyle(nameHeading).fontSize);
@@ -77,4 +78,10 @@ nameHeading.addEventListener('pointerenter', event => {
   }
 
   settle(start);
+}
+
+nameHeading.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') animateName();
 });
+
+nameButton.addEventListener('click', animateName);

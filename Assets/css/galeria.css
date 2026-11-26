@@ -17,13 +17,6 @@
   padding: 0 clamp(.75rem, 2vw, 2rem) 1.25rem;
 }
 
-.galeria--collage .galeria__titulo {
-  margin: 0;
-  padding: 1rem 0;
-  font-size: .85rem;
-  letter-spacing: .12em;
-}
-
 .galeria__lienzo {
   position: relative;
   isolation: isolate;
@@ -212,7 +205,7 @@
 .trabajos-index__barra {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding-right: .75rem;
 }
 
