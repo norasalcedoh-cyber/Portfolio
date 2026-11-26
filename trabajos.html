@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Trabajos — Nora Salcedo Hernández</title>
   <link rel="stylesheet" href="Assets/css/main.css" />
+  <link rel="stylesheet" href="Assets/css/galeria.css" />
 </head>
 <body>
   <div class="preloader" id="preloader"></div>
@@ -21,6 +22,7 @@
           <ul class="main-nav__list">
             <li class="main-nav__item"><a href="sobre-mi.html">SOBRE MÍ</a></li>
             <li class="main-nav__item main-nav__item--active"><a href="trabajos.html">TRABAJOS</a></li>
+            <li class="main-nav__item"><a href="galeria.html">GALER&Iacute;A</a></li>
           </ul>
         </nav>
       </div>
@@ -28,8 +30,18 @@
 
     <main>
       <section class="trabajos-index">
-        <p class="trabajos-index__label">PROYECTOS</p>
-        <div class="trabajos-index__marquee">
+        <div class="trabajos-index__barra">
+          <p class="trabajos-index__label">PROYECTOS</p>
+          <div class="trabajos-index__vistas" role="group" aria-label="Vistas de trabajos">
+            <button class="trabajos-index__vista" type="button" aria-label="Vista en cuadrícula" aria-pressed="false" aria-controls="trabajos-proyectos" hidden>
+              <span aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </button>
+            <button class="trabajos-index__vista trabajos-index__vista--lista" type="button" aria-label="Vista por disciplinas" aria-pressed="false" aria-controls="trabajos-disciplinas" hidden>
+              <span aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+          </div>
+        </div>
+        <div class="trabajos-index__marquee" id="trabajos-proyectos">
           <div class="trabajos-index__track">
 
             <a href="chimpatia.html" class="project-card">
@@ -108,6 +120,10 @@
             
 
           </div>
+        </div>
+        <div class="trabajos-disciplinas" id="trabajos-disciplinas" hidden>
+          <div class="trabajos-disciplinas__lista"></div>
+          <div class="trabajos-disciplinas__proyectos"></div>
         </div>
       </section>
     </main>

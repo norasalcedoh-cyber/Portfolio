@@ -36,6 +36,13 @@ function init(d) {
     `).join('');
   }
 
+  if (meta && d.acciones) {
+    meta.insertAdjacentHTML('beforeend', `
+      <div class="proyecto__acciones">
+        ${d.acciones.map(a => `<a class="un-break__enlace" href="${a.href}" ${a.descarga ? 'download' : ''} target="_blank" rel="noopener noreferrer">${a.texto}</a>`).join('')}
+      </div>`);
+  }
+
   const cuerpo = document.querySelector('.proyecto__cuerpo');
   if (cuerpo && d.bloques) {
     cuerpo.innerHTML = d.bloques.map(renderBloque).join('');
@@ -134,7 +141,9 @@ function renderBloque(b) {
     case 'texto-duo':
       return `
         <div class="proyecto__bloque proyecto__bloque--texto-duo">
-          ${b.parrafos.map(p => `<p>${p}</p>`).join('')}
+          ${(b.columnas ?? b.parrafos.map(p => [p])).map(parrafos => `
+            <div>${parrafos.map(p => `<p>${p}</p>`).join('')}</div>
+          `).join('')}
         </div>`;
     case 'marquee':
       return `

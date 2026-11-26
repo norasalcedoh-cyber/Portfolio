@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap');
 @import 'Partials/preloader';
 @import 'Partials/estrellas';
 @import 'Partials/header';
@@ -9,25 +10,10 @@
 
 html { scroll-behavior: smooth; }
 
-@font-face {
-  font-family: 'Britanica';
-  src: local('Britanica'), local('Britanica-Regular');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Britanica';
-  src: local('Britanica Heavy'), local('Britanica-Heavy'),
-       local('Britanica Bold'),  local('Britanica-Bold');
-  font-weight: 700 900;
-  font-style: normal;
-}
-
 body {
   margin: 0;
   overflow-x: hidden;
-  font-family: 'Britanica', Arial, Helvetica, sans-serif;
+  font-family: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
   a{
     text-decoration: none;
     color: $pink;
