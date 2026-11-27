@@ -16,7 +16,7 @@ filters.addEventListener('click', event => {
   filters.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
   selected.setAttribute('aria-pressed', 'true');
   pieces.forEach(piece => {
-    piece.hidden = category !== 'Todas' && piece.dataset.categoria !== category;
+    piece.hidden = category !== 'Todas' && !piece.dataset.categoria.split(' ').includes(category);
   });
 });
 
