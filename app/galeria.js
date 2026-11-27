@@ -1,27 +1,12 @@
 const pieces = [...document.querySelectorAll('.galeria__pieza')];
-const filters = document.querySelector('.galeria__filtros');
 const viewer = document.querySelector('.galeria__visor');
 const fullImage = viewer.querySelector('img');
 const caption = viewer.querySelector('p');
 const canvas = document.querySelector('.galeria__lienzo');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let category = 'Todas';
-
-filters.hidden = false;
-filters.addEventListener('click', event => {
-  const selected = event.target.closest('button');
-  if (!selected) return;
-  category = selected.textContent.trim();
-
-  filters.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
-  selected.setAttribute('aria-pressed', 'true');
-  pieces.forEach(piece => {
-    piece.hidden = category !== 'Todas' && !piece.dataset.categoria.split(' ').includes(category);
-  });
-});
 
 window.setInterval(() => {
-  if (category !== 'Todas' || reducedMotion.matches || document.hidden || viewer.open ||
+  if (reducedMotion.matches || document.hidden || viewer.open ||
       canvas.querySelector('.galeria__pieza:hover, .galeria__pieza:focus-within')) return;
 
   const positions = new Map(pieces.map(piece => [piece, piece.getBoundingClientRect()]));
