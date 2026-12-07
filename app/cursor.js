@@ -31,14 +31,14 @@
   let started = false;
 
   function tick() {
-    curX += (mouseX - curX) * 0.15;
-    curY += (mouseY - curY) * 0.15;
+    curX = mouseX;
+    curY = mouseY;
     cursor.style.transform = `translate(calc(${curX}px - 50%), calc(${curY}px - 50%))`;
 
     let px = curX, py = curY;
     trails.forEach((t, i) => {
-      t.x += (px - t.x) * 0.12;
-      t.y += (py - t.y) * 0.12;
+      t.x += (px - t.x) * 0.35;
+      t.y += (py - t.y) * 0.35;
       const p = (i + 1) / (TRAIL + 1);
       t.el.style.opacity   = (0.28 * (1 - p)).toFixed(3);
       t.el.style.fontSize  = (0.9 - p * 0.5) + 'rem';
