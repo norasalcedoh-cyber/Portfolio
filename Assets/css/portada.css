@@ -8,9 +8,6 @@
   color: #111;
 }
 
-/* La portada no lleva logo: solo los botones */
-.site-header--portada { position: static; }
-
 /* ─── Titular ─── */
 .portada {
   display: flex;
@@ -25,7 +22,7 @@
   position: relative;
   isolation: isolate;
   width: 100%;
-  font-size: 9.8vw;
+  font-size: 9.5vw;
 }
 
 .portada h1 {

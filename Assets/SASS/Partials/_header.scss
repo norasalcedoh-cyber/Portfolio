@@ -1,3 +1,5 @@
+html { scrollbar-gutter: stable; }
+
 .site-header {
   width: 100%;
   padding: .9rem 1.2vw;
@@ -93,4 +95,59 @@
     padding: .5rem .6rem;
     font-size: .68rem;
   }
+}
+
+// Interruptor de idioma ES / EN, arriba a la derecha
+.idioma {
+  position: absolute;
+  top: 50%;
+  right: 1.2vw;
+  transform: translateY(-50%);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #111;
+  font: inherit;
+  font-size: .68rem;
+  font-weight: 700;
+
+  &__pista {
+    position: relative;
+    display: block;
+    width: 3.2rem;
+    height: 1.7rem;
+    border: 1.5px solid #ff1fad;
+    border-radius: 2rem;
+  }
+
+  // La bolita lleva el idioma: ES a la izquierda, EN a la derecha
+  &__bola {
+    position: absolute;
+    top: 50%;
+    left: 2px;
+    display: grid;
+    place-items: center;
+    width: calc(1.7rem - 7px);
+    height: calc(1.7rem - 7px);
+    border-radius: 50%;
+    background: #ff1fad;
+    color: #fff;
+    font-size: .6rem;
+    line-height: 1;
+    transform: translateY(-50%);
+    transition: left .18s ease;
+  }
+
+  &[aria-checked="true"] &__bola { left: calc(100% - 1.7rem + 5px); }
+}
+
+@media (max-width: 700px) {
+  .idioma {
+    top: .65rem;
+    right: .5rem;
+    transform: none;
+  }
+
+  // En la portada no hay logo: se deja una fila para el interruptor
+  .site-header.site-header--portada { padding-top: 3.1rem; }
 }
