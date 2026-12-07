@@ -2,7 +2,11 @@ const collage = document.querySelector('.portada__imagenes');
 const pauseButton = document.querySelector('.portada__pausa');
 const extraImages = document.querySelector('#portada-imagenes');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const sets = [[...collage.children], [...extraImages.content.children]];
+const allImages = [...collage.children, ...extraImages.content.children];
+const sets = [];
+for (let i = 0; i < allImages.length; i += 2) sets.push(allImages.slice(i, i + 2));
+// Precarga para que no aparezcan huecos al cambiar
+allImages.forEach(item => { new Image().src = item.querySelector('img').getAttribute('src'); });
 let activeSet = 0;
 let timer;
 
@@ -29,7 +33,7 @@ function startRotation() {
         { duration: 380, easing: 'ease-out' }
       );
     }
-  }, 3000);
+  }, 5000);
   pauseButton.textContent = 'Pausar imágenes';
 }
 
@@ -51,20 +55,22 @@ reducedMotion.addEventListener('change', event => {
 if (reducedMotion.matches) stopRotation();
 else startRotation();
 
-const nameHeading = document.querySelector('.portada h1');
-const nameButton = nameHeading.querySelector('.portada__nombre');
+const words = document.querySelectorAll('.portada__letras');
 const liquidFilter = document.querySelector('#portada-distorsion');
 const displacement = liquidFilter.querySelector('feDisplacementMap');
 const blur = liquidFilter.querySelector('feGaussianBlur');
 let liquidFrame;
+let liquidWord;
 
-function animateName() {
+function animateWord(word) {
   if (reducedMotion.matches) return;
 
   cancelAnimationFrame(liquidFrame);
-  const fontSize = parseFloat(getComputedStyle(nameHeading).fontSize);
+  liquidWord?.classList.remove('portada__letras--liquido');
+  liquidWord = word;
+  const fontSize = parseFloat(getComputedStyle(word).fontSize);
   const start = performance.now();
-  nameHeading.classList.add('portada__nombre--liquido');
+  word.classList.add('portada__letras--liquido');
 
   function settle(now) {
     const elapsed = now - start;
@@ -74,14 +80,15 @@ function animateName() {
     displacement.setAttribute('scale', fontSize * .24 * intensity);
     blur.setAttribute('stdDeviation', fontSize * .145 * intensity);
     if (progress < 1) liquidFrame = requestAnimationFrame(settle);
-    else nameHeading.classList.remove('portada__nombre--liquido');
+    else word.classList.remove('portada__letras--liquido');
   }
 
   settle(start);
 }
 
-nameHeading.addEventListener('pointerenter', event => {
-  if (event.pointerType === 'mouse') animateName();
+words.forEach(word => {
+  word.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') animateWord(word);
+  });
+  word.addEventListener('click', () => animateWord(word));
 });
-
-nameButton.addEventListener('click', animateName);

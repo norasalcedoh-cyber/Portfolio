@@ -1,67 +1,96 @@
+/* ─── Estructura: header arriba, texto abajo, footer al final ─── */
+.site-wrapper--portada {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #fff;
+  color: #111;
+}
+
+/* La portada no lleva logo: solo los botones */
+.site-header--portada { position: static; }
+
+/* ─── Titular ─── */
 .portada {
-  padding: clamp(1rem, 3vw, 3rem);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem 1.2vw;
 }
 
 .portada__composicion {
+  --linea: 1.05em;
   position: relative;
   isolation: isolate;
-  max-width: 78rem;
-  min-height: clamp(36rem, 65vw, 54rem);
-  margin-inline: auto;
+  width: 100%;
+  font-size: 9.8vw;
 }
 
 .portada h1 {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 1;
-  transform: translate(-50%, -50%);
   margin: 0;
-  color: #ff1fad;
-  font-size: clamp(2.8rem, 9vw, 9rem);
-  font-weight: 800;
-  line-height: .86;
-  letter-spacing: -.085em;
-  text-align: center;
+  color: #111;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: var(--linea);
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.portada__nombre {
+.portada__linea {
+  display: flex;
+  justify-content: space-between;
+  height: var(--linea);
+}
+
+.portada__linea--final { justify-content: flex-end; }
+
+.portada__palabra { position: relative; }
+
+.portada__letras {
   display: block;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  text-align: inherit;
-  touch-action: manipulation;
+  cursor: default;
 }
 
+/* Etiquetas pequeñas pegadas a las palabras */
+.portada__etiqueta {
+  position: absolute;
+  top: 1.9vw;
+  z-index: 1;
+  padding: .3em .7em;
+  border: 1.5px solid #ff1fad;
+  border-radius: 2rem;
+  background: #fff;
+  color: #111;
+  font-size: clamp(.5rem, .95vw, .85rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.portada__etiqueta--despues { left: calc(100% - .6em); }
+.portada__etiqueta--antes { right: calc(100% - .6em); }
+
+/* ─── Imágenes que van cambiando ─── */
 .portada__imagenes {
   position: absolute;
   inset: 0;
-}
-
-.portada__filtros {
-  position: absolute;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .portada h1.portada__nombre--liquido { filter: url("#portada-distorsion"); }
+  pointer-events: none;
 }
 
 .portada__imagen {
   position: absolute;
-  display: block;
-  width: clamp(6rem, 23%, 18rem);
-  aspect-ratio: 4 / 5;
-  background: #fcdDF3;
+  width: 1.5em;
+  height: .88em;
+  overflow: hidden;
+  border-radius: .08em;
+  background: #fcddf3;
 }
 
-.portada__imagen:nth-child(1) { top: 0; left: 0; }
-.portada__imagen:nth-child(2) { top: 0; left: 24%; }
-.portada__imagen:nth-child(3) { top: 36%; right: 0; }
-.portada__imagen:nth-child(4) { bottom: 1rem; left: 24%; }
+.portada__imagen:nth-child(1) { top: calc(var(--linea) + .08em); right: 0; }
+.portada__imagen:nth-child(2) { top: calc(var(--linea) * 2 + .08em); left: 0; }
 
 .portada__imagen img {
   width: 100%;
@@ -69,46 +98,83 @@
   object-fit: cover;
 }
 
-.portada__pausa {
-  position: absolute;
-  right: 0;
-  bottom: 1rem;
-  padding: .55em .8em;
-  border: 1px solid currentColor;
-  border-radius: 2rem;
-  background: #fff;
-  color: #9e005f;
-  font: inherit;
-  font-size: .75rem;
+.portada__filtros { position: absolute; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .portada__letras--liquido { filter: url("#portada-distorsion"); }
 }
 
-@media (max-width: 600px) {
-  .site-wrapper--portada {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    min-height: 100dvh;
-  }
+.portada__pausa {
+  align-self: flex-end;
+  margin-bottom: auto;
+  padding: .45rem .9rem;
+  border: 1.5px solid #ff1fad;
+  border-radius: 2rem;
+  background: #fff;
+  color: #ff1fad;
+  font: inherit;
+  font-size: .7rem;
+}
 
+.portada__pausa[hidden] { display: none; }
+
+/* ─── Móvil: el mismo zigzag que en escritorio, a toda la altura ─── */
+@media (max-width: 600px) {
   .portada {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    padding: .75rem .75rem 1rem;
+    position: relative;
+    justify-content: flex-start;
+    padding: .25rem 2vw .75rem;
   }
 
   .portada__composicion {
+    --linea: 1.05em;
+    display: flex;
     flex: 1;
-    width: 100%;
-    min-height: clamp(24rem, 105vw, 34rem);
+    flex-direction: column;
+    min-height: calc(var(--linea) * 6);
+    font-size: 15.2vw;
   }
-  .portada__imagen { width: 34%; }
-  .portada__imagen:nth-child(2) { left: 36%; }
-  .portada__imagen:nth-child(3) { top: 39%; }
-  .portada__imagen:nth-child(4) { left: 12%; bottom: 0; }
+
   .portada h1 {
-    top: 48%;
-    font-size: clamp(3.35rem, 15vw, 5.5rem);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
   }
-  .portada__pausa { bottom: 0; }
+
+  .portada__linea { flex: none; }
+
+  /* "Hola" arriba y "¡Soy Nora!" justo a media altura */
+  .portada__linea:first-child {
+    flex-direction: column;
+    height: 50%;
+  }
+
+  .portada__linea:first-child > :first-child { align-self: flex-start; }
+  .portada__linea:first-child > :last-child { align-self: flex-end; }
+
+  .portada__linea--final { margin-top: auto; }
+
+  /* Miniaturas apaisadas, una a cada lado como en escritorio */
+  .portada__imagen {
+    width: 60%;
+    height: calc(50% - var(--linea) * 2 - .8rem);
+    border-radius: .08em;
+  }
+
+  .portada__imagen:nth-child(1) { top: calc(var(--linea) + .4rem); right: 0; }
+  .portada__imagen:nth-child(2) { top: calc(50% + var(--linea) + .4rem); left: 0; }
+
+  .portada__etiqueta { top: 5vw; font-size: .65rem; }
+  .portada__etiqueta--despues { left: calc(100% + .5rem); }
+  .portada__linea:first-child .portada__etiqueta--antes { top: -1.5rem; right: auto; left: 0; }
+
+  .portada__pausa {
+    position: absolute;
+    top: calc(15.2vw * 1.05 + .65rem);
+    left: 2vw;
+    z-index: 2;
+    padding: .35rem .65rem;
+    font-size: .65rem;
+  }
 }
