@@ -22,7 +22,7 @@
   position: relative;
   isolation: isolate;
   width: 100%;
-  font-size: 9.5vw;
+  font-size: 9.85vw;
 }
 
 .portada h1 {
@@ -31,7 +31,7 @@
   font-size: 1em;
   font-weight: 700;
   line-height: var(--linea);
-  letter-spacing: -.045em;
+  letter-spacing: -.065em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -129,7 +129,7 @@
     flex: 1;
     flex-direction: column;
     min-height: calc(var(--linea) * 6);
-    font-size: 15.2vw;
+    font-size: 15.1vw;
   }
 
   .portada h1 {
@@ -168,7 +168,7 @@
 
   .portada__pausa {
     position: absolute;
-    top: calc(15.2vw * 1.05 + .65rem);
+    top: calc(15.1vw * 1.05 + .65rem);
     left: 2vw;
     z-index: 2;
     padding: .35rem .65rem;
