@@ -359,3 +359,38 @@ body:has(.galeria__visor[open]) :is(.cursor, .cursor-trail) {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Trabajos: el carrusel llena la pantalla y el footer queda siempre abajo */
+.site-wrapper--trabajos {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.site-wrapper--trabajos main,
+.site-wrapper--trabajos .trabajos-index {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.site-wrapper--trabajos .trabajos-index {
+  box-sizing: border-box;
+  padding-block: 1rem;
+}
+
+.site-wrapper--trabajos .trabajos-index__marquee:not([hidden], .trabajos-index__marquee--grid) {
+  display: flex;
+  flex: 1;
+}
+
+.trabajos-index__marquee:not(.trabajos-index__marquee--grid) .project-card {
+  height: auto;
+  min-height: 20rem;
+}
+
+@media (max-width: 900px) {
+  .site-wrapper--trabajos .trabajos-index__track { padding-bottom: 0; }
+}

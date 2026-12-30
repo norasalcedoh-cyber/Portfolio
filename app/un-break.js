@@ -92,7 +92,8 @@ function initMarquees() {
 
     [...track.children].forEach(child => track.appendChild(child.cloneNode(true)));
 
-    const halfWidth = track.scrollWidth / 2;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const halfWidth = (track.scrollWidth + gap) / 2;
     const goLeft = index % 2 === 0;
 
     const tween = gsap.fromTo(
@@ -122,11 +123,27 @@ function renderBloque(b) {
           <img loading="lazy" decoding="async" src="${b.src}" alt="${b.alt}" />
           ${b.caption ? `<p class="proyecto__caption">${b.caption}</p>` : ''}
         </div>`;
+    case 'video':
+      return `
+        <div class="proyecto__bloque proyecto__bloque--img">
+          <video preload="metadata" src="${b.video}" aria-label="${b.alt}" autoplay muted loop playsinline controls></video>
+          ${b.caption ? `<p class="proyecto__caption">${b.caption}</p>` : ''}
+        </div>`;
     case 'duo':
       return `
         <div class="proyecto__bloque proyecto__bloque--duo">
           ${b.items.map(item => `
             <div>
+              <img loading="lazy" decoding="async" src="${item.src}" alt="${item.alt}" />
+              ${item.caption ? `<p class="proyecto__caption">${item.caption}</p>` : ''}
+            </div>
+          `).join('')}
+        </div>`;
+    case 'trio':
+      return `
+        <div class="proyecto__bloque proyecto__bloque--trio">
+          ${b.items.map(item => `
+            <div class="proyecto__trio-slide">
               <img loading="lazy" decoding="async" src="${item.src}" alt="${item.alt}" />
               ${item.caption ? `<p class="proyecto__caption">${item.caption}</p>` : ''}
             </div>
@@ -150,7 +167,7 @@ function renderBloque(b) {
         <div class="proyecto__bloque proyecto__bloque--marquee">
           <div class="proyecto__marquee">
             <div class="proyecto__marquee-track">
-              ${b.items.map(item => `<img loading="lazy" decoding="async" src="${item.src}" alt="${item.alt}" />`).join('')}
+              ${b.items.map(item => `<img loading="lazy" decoding="async" src="${item.src}" alt="${item.alt}" width="${item.ancho}" height="${item.alto}" />`).join('')}
             </div>
           </div>
           ${b.caption ? `<p class="proyecto__caption">${b.caption}</p>` : ''}

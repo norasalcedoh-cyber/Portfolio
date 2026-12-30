@@ -339,15 +339,15 @@
   display:inline-flex;align-items:center;justify-content:center;
   max-width:100%;box-sizing:border-box;
   margin-top:.6rem;padding:.85rem 1.4rem;border-radius:999px;
-  color:#c50076;background:transparent;
-  border:1px solid #ff1fad;
+  color:#111;background:#d4f52e;
+  border:1px solid #d4f52e;
   box-shadow:none;
   text-decoration:none;font-weight:700;line-height:1.4;
   transition:border-color .2s ease,box-shadow .2s ease}
 .proyecto-detail--un-break .un-break__enlace:hover,
 .proyecto-detail--un-break .un-break__enlace:focus-visible{
-  border-color:#ff1fad;
-  box-shadow:0 0 8px rgba(255,31,173,.42),0 0 18px rgba(255,31,173,.23),inset 0 0 8px rgba(255,31,173,.1)}
+  border-color:#111;
+  box-shadow:0 0 14px rgba(212,245,46,.7)}
 .proyecto-detail--un-break .proyecto__acciones{
   display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
 @media (min-width:801px){
@@ -363,6 +363,6 @@
 }
 .proyecto-detail--un-break .proyecto__acciones .un-break__enlace{margin-top:0}
 .proyecto-detail--un-break .un-break__enlace:focus-visible{
-  outline:2px solid #c50076;outline-offset:4px}
-.proyecto-detail--un-break .proyecto__bloque--duo img{
-  aspect-ratio:auto}
+  outline:2px solid #111;outline-offset:4px}
+/* Cada mockup de la línea conserva su proporción */
+.proyecto-detail--un-break .proyecto__marquee-track img{width:auto}

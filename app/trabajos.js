@@ -50,7 +50,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const oneSet = track.scrollWidth / 3;
+  // Se suma un hueco para que la vuelta del bucle no dé un salto
+  const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+  const oneSet = (track.scrollWidth + gap) / 3;
 
   tween = gsap.fromTo(
     track,
@@ -74,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function initDisciplines(view, cards) {
   const groups = {
     'Identidad visual': ['chimpatia', 'teatros-canal', 'bandcamp', 'rakuten-tv', 'un-break'],
-    'Editorial': ['fanzine-sientate', 'poster', 'un-break'],
+    'Editorial': ['fanzine-sientate', 'poster'],
     'Motion': ['fashion-week'],
     'Dirección de arte': ['delfines-de-plata'],
     'Diseño digital': ['bandcamp', 'rakuten-tv', 'un-break'],
