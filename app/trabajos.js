@@ -77,10 +77,10 @@ function initDisciplines(view, cards) {
   const groups = {
     'Identidad visual': ['chimpatia', 'teatros-canal', 'bandcamp', 'rakuten-tv', 'un-break'],
     'Editorial': ['fanzine-sientate', 'poster'],
-    'Motion': ['fashion-week'],
+    'Motion': ['fashion-week', 'rakuten-tv', 'un-break'],
     'Dirección de arte': ['delfines-de-plata'],
     'Diseño digital': ['bandcamp', 'rakuten-tv', 'un-break'],
-    'Diseño experimental': ['un-break']
+    'Diseño tipográfico': ['un-break']
   };
   const projects = view.querySelector('.trabajos-disciplinas__proyectos');
   const list = view.querySelector('.trabajos-disciplinas__lista');

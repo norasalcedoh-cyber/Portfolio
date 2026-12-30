@@ -75,7 +75,7 @@ window.TRADUCCIONES = {
   "Dirección de arte": "Art direction",
   "Dirección de Arte": "Art Direction",
   "Diseño digital": "Digital design",
-  "Diseño experimental": "Experimental design",
+  "Diseño tipográfico": "Type design",
   "Identidad Visual · Digital": "Visual Identity · Digital",
   "Identidad Visual · UI Design": "Visual Identity · UI Design",
   "← Proyecto anterior": "← Previous project",
