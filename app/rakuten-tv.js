@@ -105,8 +105,8 @@ function renderBloque(b) {
   switch (b.tipo) {
     case 'video':
       return `
-        <div class="proyecto__bloque proyecto__bloque--video-full">
-          <video src="${b.video}" autoplay muted loop playsinline></video>
+        <div class="proyecto__bloque proyecto__bloque--img">
+          <video preload="metadata" src="${b.video}" aria-label="${b.alt}" autoplay muted loop playsinline controls></video>
           ${b.caption ? `<p class="proyecto__caption">${b.caption}</p>` : ''}
         </div>`;
     case 'full':

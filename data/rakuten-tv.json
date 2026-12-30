@@ -27,6 +27,12 @@
       ]
     },
     {
+      "tipo": "video",
+      "video": "Assets/img/Identidad/Rakuten tv/rakuten-video.mp4",
+      "alt": "Vídeo de presentación de Rakuten TV",
+      "caption": "Vídeo de presentación de Rakuten TV"
+    },
+    {
       "tipo": "duo",
       "items": [
         {

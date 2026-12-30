@@ -291,6 +291,7 @@ window.TRADUCCIONES = {
   "Marquesina": "Street shelter",
   "Plantilla en la acera": "Pavement stencil",
   "Línea de aplicaciones — cartelería, tarjetas, estación, poste, valla...": "Range of applications — posters, cards, station, lamp post, hoarding...",
+  "Vídeo de presentación de Rakuten TV": "Rakuten TV presentation video",
   "Descargar extensión ↓": "Download extension ↓",
   "Visitar web ↗": "Visit website ↗",
   "Visitar la web de UN-BREAK ↗": "Visit the UN-BREAK website ↗",
