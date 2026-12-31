@@ -39,7 +39,7 @@ function init(d) {
   if (meta && d.acciones) {
     meta.insertAdjacentHTML('beforeend', `
       <div class="proyecto__acciones">
-        ${d.acciones.map(a => `<a class="un-break__enlace" href="${a.href}" ${a.descarga ? 'download' : ''} target="_blank" rel="noopener noreferrer">${a.texto}</a>`).join('')}
+        ${d.acciones.map(renderEnlace).join('')}
       </div>`);
   }
 
@@ -109,6 +109,12 @@ function initMarquees() {
   });
 }
 
+// "descarga" puede ser true o el nombre con el que se guarda el archivo
+function renderEnlace(e) {
+  const descarga = e.descarga ? `download="${e.descarga === true ? '' : e.descarga}"` : '';
+  return `<a class="un-break__enlace" href="${e.href}" ${descarga} target="_blank" rel="noopener noreferrer">${e.texto}</a>`;
+}
+
 function renderBloque(b) {
   switch (b.tipo) {
     case 'full':
@@ -153,7 +159,7 @@ function renderBloque(b) {
       return `
         <div class="proyecto__bloque proyecto__bloque--texto">
           ${b.parrafos.map(p => `<p>${p}</p>`).join('')}
-          ${b.enlace ? `<a class="un-break__enlace" href="${b.enlace.href}" ${b.enlace.descarga ? 'download' : ''} target="_blank" rel="noopener noreferrer">${b.enlace.texto}</a>` : ''}
+          ${b.enlaces ? `<div class="proyecto__acciones">${b.enlaces.map(renderEnlace).join('')}</div>` : ''}
         </div>`;
     case 'texto-duo':
       return `

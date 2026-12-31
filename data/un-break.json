@@ -18,20 +18,11 @@
       "valor": "2026"
     },
     {
-      "label": "Contexto",
-      "valor": "Proyecto académico — ESD Madrid"
-    },
-    {
       "label": "Técnica",
       "valor": "Fuente variable · Extensión de Chrome · Desarrollo web"
     }
   ],
   "acciones": [
-    {
-      "texto": "Descargar extensión ↓",
-      "href": "https://github.com/norasalcedoh-cyber/un-break-sans-extension-tipo/raw/main/un-break-extension.zip",
-      "descarga": true
-    },
     {
       "texto": "Visitar web ↗",
       "href": "https://norasalcedoh-cyber.github.io/Web-un-break-sans/"
@@ -88,11 +79,18 @@
         "La extensión para Google Chrome sustituye la letra de Instagram, TikTok, X, Facebook y YouTube en sus versiones web. La fuente sabe romperse; la extensión decide cuándo y cuánto.",
         "Romperla es rápido; repararla, no. La letra solo se recupera fuera de las redes, con una pausa que va de segundos a 10 minutos según lo rota que esté. Todo se queda en el navegador: no hace falta cuenta ni se envían datos."
       ],
-      "enlace": {
-        "href": "https://github.com/norasalcedoh-cyber/un-break-sans-extension-tipo/raw/main/un-break-extension.zip",
-        "texto": "Descargar extensión ↓",
-        "descarga": true
-      }
+      "enlaces": [
+        {
+          "href": "https://github.com/norasalcedoh-cyber/un-break-sans-extension-tipo/raw/main/un-break-extension.zip",
+          "texto": "Descargar extensión ↓",
+          "descarga": true
+        },
+        {
+          "href": "https://norasalcedoh-cyber.github.io/Web-un-break-sans/font/un-break-3copia-VF.ttf",
+          "texto": "Descargar tipografía variable ↓",
+          "descarga": "UN-BREAK.ttf"
+        }
+      ]
     },
     {
       "tipo": "duo",
@@ -156,10 +154,12 @@
       "parrafos": [
         "La web presenta el concepto, la fuente y el funcionamiento de la extensión. Permite mover cada eje para ver cómo se rompe la letra, consultar el proceso y descargar la extensión."
       ],
-      "enlace": {
-        "href": "https://norasalcedoh-cyber.github.io/Web-un-break-sans/",
-        "texto": "Visitar la web de UN-BREAK ↗"
-      }
+      "enlaces": [
+        {
+          "href": "https://norasalcedoh-cyber.github.io/Web-un-break-sans/",
+          "texto": "Visitar la web de UN-BREAK ↗"
+        }
+      ]
     }
   ],
   "nav": {

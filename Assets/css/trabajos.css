@@ -351,17 +351,24 @@
 .proyecto-detail--un-break .proyecto__acciones{
   display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
 @media (min-width:801px){
+  .proyecto-detail--un-break .un-break__enlace{padding:.6rem 1.05rem;font-size:.85rem}
   .proyecto-detail--un-break .proyecto__meta{
-    display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1fr) auto;
+    display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;
     align-items:stretch;gap:clamp(.75rem,2vw,2rem)}
   .proyecto-detail--un-break .proyecto__meta-item + .proyecto__meta-item,
-  .proyecto-detail--un-break .proyecto__acciones{
+  .proyecto-detail--un-break .proyecto__meta .proyecto__acciones{
     padding-left:clamp(.75rem,2vw,2rem);border-left:1px solid rgba(0,0,0,.08)}
 }
 @media (max-width:800px){
-  .proyecto-detail--un-break .proyecto__acciones{flex-basis:100%}
+  .proyecto-detail--un-break .proyecto__acciones{flex-basis:100%;gap:.5rem}
+  /* Mismo tamaño que los botones del menú */
+  .proyecto-detail--un-break .un-break__enlace{padding:.45rem .9rem;border-width:1.5px;font-size:.75rem;line-height:1.2}
+}
+@media (max-width:700px){
+  .proyecto-detail--un-break .un-break__enlace{padding:.5rem .6rem;font-size:.68rem}
 }
 .proyecto-detail--un-break .proyecto__acciones .un-break__enlace{margin-top:0}
+.proyecto-detail--un-break .proyecto__bloque--texto .proyecto__acciones{margin-top:1.6rem}
 .proyecto-detail--un-break .un-break__enlace:focus-visible{
   outline:2px solid #111;outline-offset:4px}
 /* Cada mockup de la línea conserva su proporción */
